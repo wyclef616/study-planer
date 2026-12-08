@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Planer | Learn Better</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#14213d;font-family:Arial,sans-serif}
+header{background:#081b3d;color:white;padding:24px 7%}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#69a5ff}
+header p{color:#c4d5f5;margin-bottom:0}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.welcome{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+h1{font-size:28px;margin-bottom:5px}
+h2{font-size:19px}
+.muted{color:#77839a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:24px 0}
+.card{background:white;padding:20px;border-radius:15px;border:1px solid #e4eaf4;box-shadow:0 5px 18px #14213d08}
+.number{font-size:30px;color:#174ba8;font-weight:bold}
+.label{color:#77839a;font-size:13px}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+input,select{padding:12px;border:1px solid #dce3ef;border-radius:9px;width:100%;font-size:15px;margin:5px 0}
+button{background:#174ba8;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:hover{background:#0c347d}
+form{display:flex;gap:8px}
+form input{flex:1;min-width:0}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f5}
+.task input{width:auto}
+.task.done span{text-decoration:line-through;color:#9aa4b5}
+.group{padding:12px 0;border-bottom:1px solid #edf0f5}
+.timer{text-align:center;padding:15px}
+#clock{font-size:38px;font-weight:bold;color:#174ba8;margin:12px}
+footer{text-align:center;padding:30px;color:#77839a}
+@media(max-width:700px){.cards,.columns{grid-template-columns:1fr}header{padding:22px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">STUDY <span>PLANER</span></div>
+<p>Plan with purpose. Learn with confidence.</p>
+</header>
+
+<main>
+<section class="welcome">
+<div>
+<h1>Welcome to your study space</h1>
+<p class="muted">Your journey to academic success starts here.</p>
+</div>
+</section>
+
+<section class="cards">
+<div class="card"><div class="number" id="total">0</div><div class="label">Total study tasks</div></div>
+<div class="card"><div class="number" id="completed">0</div><div class="label">Completed tasks</div></div>
+<div class="card"><div class="number" id="remaining">0</div><div class="label">Tasks remaining</div></div>
+</section>
+
+<section class="columns">
+<div class="card">
+<h2>My Study Planner</h2>
+<p class="muted">Organise your learning and track your progress.</p>
+<form id="taskForm">
+<input id="taskInput" placeholder="Enter a study task..." required>
+<button type="submit">Add</button>
+</form>
+<div id="tasks"></div>
+</div>
+
+<div class="card">
+<h2>My Study Groups</h2>
+<p class="muted">Learning is better together.</p>
+<div class="group"><strong>Mathematics Circle</strong><p class="muted">Practice and solve problems.</p></div>
+<div class="group"><strong>Science Community</strong><p class="muted">Explore science together.</p></div>
+<div class="group"><strong>Exam Preparation</strong><p class="muted">Prepare for upcoming examinations.</p></div>
+</div>
+</section>
+
+<section class="columns" style="margin-top:18px">
+<div class="card">
+<h2>Choose a subject</h2>
+<select id="subject">
+<option>Mathematics</option>
+<option>English</option>
+<option>Science</option>
+<option>History</option>
+<option>Geography</option>
+<option>Computer Studies</option>
+<option>Other</option>
+</select>
+<p class="muted">Select a subject before starting your study session.</p>
+</div>
+<div class="card timer">
+<h2>Focus Timer</h2>
+<div id="clock">25:00</div>
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()" style="background:#52627c">Pause</button>
+<button onclick="resetTimer()" style="background:#52627c">Reset</button>
+</div>
+</section>
+</main>
+
+<footer>STUDY PLANER © 2026 | Learn. Plan. Achieve.</footer>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]");
+function render(){
+const box=document.getElementById("tasks");
+box.innerHTML="";
+tasks.forEach((task,i)=>{
+const row=document.createElement("div");
+row.className="task"+(task.done?" done":"");
+const check=document.createElement("input");
+check.type="checkbox";
+check.checked=task.done;
+check.onchange=()=>{tasks[i].done=check.checked;save()};
+const label=document.createElement("span");
+label.textContent=task.name;
+row.append(check,label);
+box.append(row);
+});
+document.getElementById("total").textContent=tasks.length;
+document.getElementById("completed").textContent=tasks.filter(t=>t.done).length;
+document.getElementById("remaining").textContent=tasks.filter(t=>!t.done).length;
+}
+function save(){localStorage.setItem("studyTasks",JSON.stringify(tasks));render()}
+document.getElementById("taskForm").onsubmit=e=>{
+e.preventDefault();
+const input=document.getElementById("taskInput");
+if(input.value.trim()){tasks.push({name:input.value.trim(),done:false});input.value="";save()}
+};
+let seconds=1500,interval=null;
+function display(){
+document.getElementById("clock").textContent=
+String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+String(seconds%60).padStart(2,"0");
+}
+function startTimer(){
+if(interval)return;
+interval=setInterval(()=>{
+if(seconds>0){seconds--;display()}
+else{clearInterval(interval);interval=null;alert("Study session complete! Take a short break.")}
+},1000);
+}
+function pauseTimer(){clearInterval(interval);interval=null}
+function resetTimer(){pauseTimer();seconds=1500;display()}
+render();display();
+</script>
+</body>
+</html>
