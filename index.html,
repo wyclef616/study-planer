@@ -147,5 +147,15 @@ function pauseTimer(){clearInterval(interval);interval=null}
 function resetTimer(){pauseTimer();seconds=1500;display()}
 render();display();
 </script>
-</body>
+</body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://chxzjfhveprqahrllakk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_p7XD62RY1EJuGa08tqvYlw_czXCtGdP";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+console.log("Supabase connected!");
+</script>
 </html>
