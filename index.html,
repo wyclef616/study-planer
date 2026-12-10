@@ -156,6 +156,14 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-console.log("Supabase connected!");
+console.log("Supabase connected!");fetch(SUPABASE_URL + "/auth/v1/health", {
+  headers: { apikey: SUPABASE_KEY }
+})
+.then(async response => {
+  alert("Supabase test: HTTP " + response.status);
+})
+.catch(error => {
+  alert("Connection failed: " + error.message);
+});
 </script>
 </html>
