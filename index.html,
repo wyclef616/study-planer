@@ -4,166 +4,328 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152e">
 <title>Study Planer | Learn Better</title>
 <style>
+:root {
+  --bg:#07152e;
+  --panel:#102342;
+  --blue:#1769ff;
+  --cyan:#29d9ed;
+  --white:#f5f8ff;
+  --muted:#a9b9d1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#14213d;font-family:Arial,sans-serif}
-header{background:#081b3d;color:white;padding:24px 7%}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:#69a5ff}
-header p{color:#c4d5f5;margin-bottom:0}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-.welcome{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-h1{font-size:28px;margin-bottom:5px}
-h2{font-size:19px}
-.muted{color:#77839a}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:24px 0}
-.card{background:white;padding:20px;border-radius:15px;border:1px solid #e4eaf4;box-shadow:0 5px 18px #14213d08}
-.number{font-size:30px;color:#174ba8;font-weight:bold}
-.label{color:#77839a;font-size:13px}
-.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-input,select{padding:12px;border:1px solid #dce3ef;border-radius:9px;width:100%;font-size:15px;margin:5px 0}
-button{background:#174ba8;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
-button:hover{background:#0c347d}
-form{display:flex;gap:8px}
-form input{flex:1;min-width:0}
-.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f5}
-.task input{width:auto}
-.task.done span{text-decoration:line-through;color:#9aa4b5}
-.group{padding:12px 0;border-bottom:1px solid #edf0f5}
-.timer{text-align:center;padding:15px}
-#clock{font-size:38px;font-weight:bold;color:#174ba8;margin:12px}
-footer{text-align:center;padding:30px;color:#77839a}
-@media(max-width:700px){.cards,.columns{grid-template-columns:1fr}header{padding:22px}h1{font-size:24px}}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 6%;background:#091a35;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:bold;color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+button,.btn{
+  background:var(--blue);color:white;border:0;
+  padding:12px 17px;border-radius:9px;cursor:pointer;
+}
+.hero{padding:65px 7%;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:10px}
+.hero span{color:var(--cyan)}
+.hero p{color:var(--muted);line-height:1.7}
+section{padding:35px 7%}
+h2{font-size:27px}
+.muted{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--panel);padding:22px;border-radius:14px;
+ border:1px solid #203b61;
+}
+.card h3{color:var(--cyan)}
+.card p{color:var(--muted);line-height:1.6}
+input,select,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #355071;
+ background:#091a35;color:white;
+}
+textarea{min-height:100px}
+.hidden{display:none!important}
+.ad{
+ background:#13294a;border:1px dashed #6e8ba9;
+ border-radius:10px;padding:20px;text-align:center;
+ color:var(--muted);margin:20px auto;
+}
+.content{white-space:pre-wrap;line-height:1.8;color:#dce8f8}
+footer{
+ padding:35px;text-align:center;background:#091a35;
+ color:var(--muted);
+}
+#message{color:var(--cyan)}
+@media(max-width:600px){
+ header{align-items:flex-start;gap:12px;flex-direction:column}
+ nav{gap:12px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">STUDY <span>PLANER</span></div>
-<p>Plan with purpose. Learn with confidence.</p>
+ <div class="logo">STUDY PLANER</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#curriculum">Curriculum</a>
+  <a href="#university">University</a>
+  <a href="#groups">Groups</a>
+  <a href="#planner">Planner</a>
+  <a href="#account">Account</a>
+ </nav>
 </header>
 
 <main>
-<section class="welcome">
-<div>
-<h1>Welcome to your study space</h1>
-<p class="muted">Your journey to academic success starts here.</p>
-</div>
+<section class="hero" id="home">
+ <h1>Learn Better.<br><span>Achieve More.</span></h1>
+ <p>Your learning destination from Grade 7 to university.
+ Study notes, revision, quizzes and study planning in one place.</p>
+ <button onclick="showSection('curriculum')">Explore Learning</button>
+ <button onclick="showSection('account')">Join Study Planer</button>
 </section>
 
-<section class="cards">
-<div class="card"><div class="number" id="total">0</div><div class="label">Total study tasks</div></div>
-<div class="card"><div class="number" id="completed">0</div><div class="label">Completed tasks</div></div>
-<div class="card"><div class="number" id="remaining">0</div><div class="label">Tasks remaining</div></div>
-</section>
-
-<section class="columns">
-<div class="card">
-<h2>My Study Planner</h2>
-<p class="muted">Organise your learning and track your progress.</p>
-<form id="taskForm">
-<input id="taskInput" placeholder="Enter a study task..." required>
-<button type="submit">Add</button>
-</form>
-<div id="tasks"></div>
+<div class="ad">
+ Advertisement space<br>
+ <small>Sponsored content will appear here when advertising is approved and connected.</small>
 </div>
 
-<div class="card">
-<h2>My Study Groups</h2>
-<p class="muted">Learning is better together.</p>
-<div class="group"><strong>Mathematics Circle</strong><p class="muted">Practice and solve problems.</p></div>
-<div class="group"><strong>Science Community</strong><p class="muted">Explore science together.</p></div>
-<div class="group"><strong>Exam Preparation</strong><p class="muted">Prepare for upcoming examinations.</p></div>
-</div>
+<section id="curriculum">
+ <h2>Kenyan School Curriculum</h2>
+ <p class="muted">Choose your learning level.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>CBE Curriculum</h3>
+   <p>Grade 7, Grade 8, Grade 9, Grade 10 and Grade 11.</p>
+   <button onclick="openLevel('CBE')">Explore CBE</button>
+  </div>
+  <div class="card">
+   <h3>8-4-4 Curriculum</h3>
+   <p>Form 1, Form 2, Form 3 and Form 4.</p>
+   <button onclick="openLevel('844')">Explore 8-4-4</button>
+  </div>
+ </div>
+ <div id="schoolContent" class="card hidden">
+  <h3 id="schoolTitle">Learning materials</h3>
+  <div id="schoolLinks"></div>
+ </div>
 </section>
 
-<section class="columns" style="margin-top:18px">
-<div class="card">
-<h2>Choose a subject</h2>
-<select id="subject">
-<option>Mathematics</option>
-<option>English</option>
-<option>Science</option>
-<option>History</option>
-<option>Geography</option>
-<option>Computer Studies</option>
-<option>Other</option>
-</select>
-<p class="muted">Select a subject before starting your study session.</p>
-</div>
-<div class="card timer">
-<h2>Focus Timer</h2>
-<div id="clock">25:00</div>
-<button onclick="startTimer()">Start</button>
-<button onclick="pauseTimer()" style="background:#52627c">Pause</button>
-<button onclick="resetTimer()" style="background:#52627c">Reset</button>
-</div>
+<section id="university">
+ <h2>University Learning Centre</h2>
+ <p class="muted">Explore learning resources from different academic disciplines.</p>
+ <div class="grid">
+  <div class="card"><h3>Engineering</h3><p>Electrical, mechanical, civil and computer engineering.</p></div>
+  <div class="card"><h3>Computer Science</h3><p>Programming, databases, AI and software development.</p></div>
+  <div class="card"><h3>Business</h3><p>Accounting, finance, management and marketing.</p></div>
+  <div class="card"><h3>Medicine & Health</h3><p>Learning resources for health and medical courses.</p></div>
+  <div class="card"><h3>Law</h3><p>Legal studies and foundational legal concepts.</p></div>
+  <div class="card"><h3>Science</h3><p>Physics, chemistry, biology and mathematics.</p></div>
+  <div class="card"><h3>Education</h3><p>Teaching, learning and educational research.</p></div>
+  <div class="card"><h3>Arts & Humanities</h3><p>Languages, history, geography and social sciences.</p></div>
+ </div>
+ <p class="muted">Course-specific notes will be added to the learning library as verified materials become available.</p>
 </section>
+
+<section id="library">
+ <h2>Study Library</h2>
+ <input id="search" placeholder="Search for a subject or topic..." oninput="searchLibrary()">
+ <div id="libraryResults" class="grid"></div>
+</section>
+
+<section id="quiz">
+ <h2>Revision and Quizzes</h2>
+ <div class="card">
+  <h3>Quick Mathematics Quiz</h3>
+  <p>What is 12 × 8?</p>
+  <button onclick="answer(84)">84</button>
+  <button onclick="answer(96)">96</button>
+  <button onclick="answer(108)">108</button>
+  <p id="quizResult"></p>
+ </div>
+</section>
+
+<section id="planner">
+ <h2>My Study Planner</h2>
+ <div class="card">
+  <input id="task" placeholder="Enter your study task">
+  <input id="taskDate" type="date">
+  <button onclick="addTask()">Add study task</button>
+  <div id="tasks"></div>
+ </div>
+</section>
+
+<section id="groups">
+ <h2>Study Groups</h2>
+ <div class="card">
+  <h3>Learn Together</h3>
+  <p>Create or join groups to discuss subjects and share study ideas.</p>
+  <input id="groupName" placeholder="Enter group name">
+  <button onclick="createGroup()">Create group</button>
+  <div id="groupList"></div>
+ </div>
+ <p class="muted">Live group chat requires a connected database and authenticated accounts.</p>
+</section>
+
+<section id="account">
+ <h2>Student Account</h2>
+ <div class="card">
+  <h3>Create an account or log in</h3>
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="demoAccount()">Continue</button>
+  <p id="message"></p>
+  <p class="muted">Demo interface only. Connect Supabase authentication before using real accounts.</p>
+ </div>
+</section>
+
+<section id="admin">
+ <h2>Administration</h2>
+ <div class="card">
+  <h3>Owner dashboard preview</h3>
+  <p>Student accounts: <strong id="users">0</strong></p>
+  <p>Study tasks created: <strong id="taskCount">0</strong></p>
+  <p>Advertisement earnings: <strong id="earnings">Not connected</strong></p>
+  <p class="muted">This is a demonstration, not a secure administrator dashboard. Real owner access and revenue reporting must be implemented on the server.</p>
+ </div>
+</section>
+
 </main>
 
-<footer>STUDY PLANER © 2026 | Learn. Plan. Achieve.</footer>
+<footer>
+ <h3>STUDY PLANER</h3>
+ <p>Learn without limits.</p>
+ <p>Free education for everyone.</p>
+ <p>© 2026 Study Planer. All rights reserved.</p>
+</footer>
 
 <script>
-let tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]");
-function render(){
-const box=document.getElementById("tasks");
-box.innerHTML="";
-tasks.forEach((task,i)=>{
-const row=document.createElement("div");
-row.className="task"+(task.done?" done":"");
-const check=document.createElement("input");
-check.type="checkbox";
-check.checked=task.done;
-check.onchange=()=>{tasks[i].done=check.checked;save()};
-const label=document.createElement("span");
-label.textContent=task.name;
-row.append(check,label);
-box.append(row);
-});
-document.getElementById("total").textContent=tasks.length;
-document.getElementById("completed").textContent=tasks.filter(t=>t.done).length;
-document.getElementById("remaining").textContent=tasks.filter(t=>!t.done).length;
-}
-function save(){localStorage.setItem("studyTasks",JSON.stringify(tasks));render()}
-document.getElementById("taskForm").onsubmit=e=>{
-e.preventDefault();
-const input=document.getElementById("taskInput");
-if(input.value.trim()){tasks.push({name:input.value.trim(),done:false});input.value="";save()}
-};
-let seconds=1500,interval=null;
-function display(){
-document.getElementById("clock").textContent=
-String(Math.floor(seconds/60)).padStart(2,"0")+":"+
-String(seconds%60).padStart(2,"0");
-}
-function startTimer(){
-if(interval)return;
-interval=setInterval(()=>{
-if(seconds>0){seconds--;display()}
-else{clearInterval(interval);interval=null;alert("Study session complete! Take a short break.")}
-},1000);
-}
-function pauseTimer(){clearInterval(interval);interval=null}
-function resetTimer(){pauseTimer();seconds=1500;display()}
-render();display();
-</script>
-</body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://chxzjfhveprqahrllakk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_p7XD62RY1EJuGa08tqvYlw_czXCtGdP";
+const subjects = [
+ {name:"Mathematics",topics:["Numbers","Algebra","Geometry","Statistics"]},
+ {name:"English",topics:["Grammar","Comprehension","Writing","Literature"]},
+ {name:"Kiswahili",topics:["Sarufi","Insha","Ufahamu"]},
+ {name:"Science",topics:["Biology","Chemistry","Physics","Scientific skills"]},
+ {name:"Computer Studies",topics:["Computer basics","Programming","Internet safety"]}
+];
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-console.log("Supabase connected!");fetch(SUPABASE_URL + "/auth/v1/health", {
-  headers: { apikey: SUPABASE_KEY }
-})
-.then(async response => {
-  alert("Supabase test: HTTP " + response.status);
-})
-.catch(error => {
-  alert("Connection failed: " + error.message);
-});
+function showSection(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openLevel(type){
+ const box=document.getElementById("schoolContent");
+ const title=document.getElementById("schoolTitle");
+ const links=document.getElementById("schoolLinks");
+ box.classList.remove("hidden");
+ title.textContent=type==="CBE"?"CBE Learning Levels":"8-4-4 Learning Levels";
+ const levels=type==="CBE"
+ ?["Grade 7","Grade 8","Grade 9","Grade 10","Grade 11"]
+ :["Form 1","Form 2","Form 3","Form 4"];
+ links.innerHTML=levels.map(level=>
+ `<div class="card"><h3>${level}</h3>
+ <p>Explore available subjects and learning topics.</p>
+ <button onclick="showSubjects('${level}')">Open subjects</button></div>`
+ ).join("");
+ box.scrollIntoView({behavior:"smooth"});
+}
+
+function showSubjects(level){
+ const links=document.getElementById("schoolLinks");
+ links.innerHTML=`<h3>${level} Subjects</h3>`+
+ subjects.map(s=>`<div class="card">
+ <h3>${s.name}</h3><p>${s.topics.join(" • ")}</p>
+ </div>`).join("");
+}
+
+function searchLibrary(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const results=subjects.filter(s=>
+ (s.name+" "+s.topics.join(" ")).toLowerCase().includes(q));
+ document.getElementById("libraryResults").innerHTML=
+ results.map(s=>`<div class="card"><h3>${s.name}</h3>
+ <p>${s.topics.join(", ")}</p></div>`).join("")||
+ "<p>No matching subjects found.</p>";
+}
+searchLibrary();
+
+function answer(n){
+ document.getElementById("quizResult").textContent=
+ n===96?"Correct! Well done.":"Try again!";
+}
+
+function addTask(){
+ const task=document.getElementById("task").value.trim();
+ const date=document.getElementById("taskDate").value;
+ if(!task)return alert("Enter a study task.");
+ const tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]");
+ tasks.push({task,date});
+ localStorage.setItem("studyTasks",JSON.stringify(tasks));
+ document.getElementById("task").value="";
+ renderTasks();
+}
+
+function renderTasks(){
+ const tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]");
+ document.getElementById("tasks").innerHTML=tasks.map((t,i)=>
+ `<div class="card"><p>${escapeHTML(t.task)}</p>
+ <small>${escapeHTML(t.date||"No date")}</small>
+ <button onclick="deleteTask(${i})">Delete</button></div>`
+ ).join("");
+ document.getElementById("taskCount").textContent=tasks.length;
+}
+function deleteTask(i){
+ const tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]");
+ tasks.splice(i,1);
+ localStorage.setItem("studyTasks",JSON.stringify(tasks));
+ renderTasks();
+}
+
+function createGroup(){
+ const name=document.getElementById("groupName").value.trim();
+ if(!name)return;
+ const groups=JSON.parse(localStorage.getItem("studyGroups")||"[]");
+ groups.push(name);
+ localStorage.setItem("studyGroups",JSON.stringify(groups));
+ renderGroups();
+ document.getElementById("groupName").value="";
+}
+function renderGroups(){
+ const groups=JSON.parse(localStorage.getItem("studyGroups")||"[]");
+ document.getElementById("groupList").innerHTML=
+ groups.map(g=>`<div class="card">${escapeHTML(g)}</div>`).join("");
+}
+
+function demoAccount(){
+ const email=document.getElementById("email").value;
+ const password=document.getElementById("password").value;
+ if(!email||password.length<8){
+ document.getElementById("message").textContent=
+ "Enter a valid email and a password of at least 8 characters.";
+ return;
+ }
+ document.getElementById("message").textContent=
+ "Demo only. Connect secure authentication to activate accounts.";
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+renderTasks();
+renderGroups();
 </script>
+</body>
 </html>
+
